@@ -38,7 +38,7 @@ class Staff(Base):
     name: Mapped[str] = mapped_column(String(80), nullable=False)
     username: Mapped[str] = mapped_column(String(50), unique=True, nullable=False, index=True)
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
-    pin_code: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    pin_code: Mapped[str | None] = mapped_column(String(255), nullable=True)
     role: Mapped[str] = mapped_column(String(20), nullable=False)  # SERVER / KITCHEN / BAR / MANAGER
     device_token: Mapped[str | None] = mapped_column(String(255), nullable=True)
     is_on_shift: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
